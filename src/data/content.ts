@@ -57,11 +57,14 @@ export const highlights = [
   "Neo4j Certified Professional",
 ] as const;
 
+/** Count on the LinkedIn certifications page the site links as proof. */
+export const CERTIFICATION_COUNT = 10;
+
 /** key:value stats rendered as mono chips in the hero. */
 export const heroStats = [
   { key: "class", value: "netrunner" },
   { key: "gpa", value: "4.74/5.00" },
-  { key: "certifications", value: "25" },
+  { key: "certifications", value: `${CERTIFICATION_COUNT}` },
   { key: "graph_nodes_tamed", value: "47k+" },
 ] as const;
 
@@ -140,10 +143,11 @@ export const experience: readonly ExperienceEntry[] = [
     bullets: [
       "Optimise graph and tree traversal in Java/Spring; extend Data Lineage APIs with graph-derived and enriched metadata.",
       "Implemented production Neo4j label migrations in transactional batches and added full-text indexes for Lucene-based search.",
+      "Deploy to OpenShift test clusters, update environment variables and debug failures from the logs.",
       "Write unit and API tests with JUnit, Mockito and pytest in Jenkins CI/CD; PRs must meet a 90% SonarQube coverage gate.",
       "Reduced pytest BVT suite runtime from 20 minutes to 4 through asynchronous execution, parametrised cases and session-scoped fixtures.",
     ],
-    tags: ["Java", "Spring", "Neo4j", "Cypher", "Python", "pytest", "JUnit", "Mockito", "Jenkins", "SonarQube"],
+    tags: ["Java", "Spring", "Neo4j", "Cypher", "Python", "pytest", "JUnit", "Mockito", "Jenkins", "SonarQube", "OpenShift"],
   },
   {
     company: "WRSS WEAIiIB · AGH Faculty Students Council",
@@ -155,7 +159,7 @@ export const experience: readonly ExperienceEntry[] = [
       "In the council since Mar 2024, leading its IT team since Mar 2025.",
       "Develop and maintain the faculty council website (Vue, TailwindCSS, JavaScript).",
       "Build workflow automations with self-hosted n8n on my own VPS: Slack, Google API, OAuth2.0.",
-      "Create event-management tools; coordinate partner relations, fundraising and the council's LinkedIn presence.",
+      "Build event-management tools and run the council's LinkedIn; handled partner relations and fundraising until Jun 2026.",
     ],
     tags: ["Vue", "TailwindCSS", "n8n", "OAuth2.0", "Leadership"],
   },
@@ -342,6 +346,7 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: [
       { name: "Docker", core: true },
       { name: "CI/CD (Jenkins)" },
+      { name: "OpenShift" },
       { name: "Git / GitHub", core: true },
       { name: "Linux / Bash" },
       { name: "AWS (S3)" },
@@ -393,11 +398,18 @@ export type Achievement = {
   link?: string;
 };
 
+/** Grouped by kind, newest first within each kind. */
 export const achievements: readonly Achievement[] = [
   {
-    title: "HackYeah 2025 — TOP 8",
-    detail: "Fit2Beat, biohacking track · 3.9/5 from the jury · 65+ competing projects · first 24h hackathon",
-    year: "2025",
+    title: "Wincent DragonByte 2026",
+    detail: "Bratislava · competed in the onsite final of this algorithmic programming contest on a wild card",
+    year: "2026",
+    kind: "award",
+  },
+  {
+    title: "Google Student AI Hackathon 2026",
+    detail: "Warsaw · built ShowMeTheWay in one day with three teammates: it reads a CV and a goal, plans a learning roadmap and puts the steps into Google Calendar (Gemini API)",
+    year: "2026",
     kind: "award",
   },
   {
@@ -406,6 +418,12 @@ export const achievements: readonly Achievement[] = [
     year: "2026",
     kind: "award",
     link: "https://community.neo4j.com/t/aura-agent-hackathon-winners-announced/79568",
+  },
+  {
+    title: "HackYeah 2025 — TOP 8",
+    detail: "Fit2Beat, biohacking track · 3.9/5 from the jury · 65+ competing projects · first 24h hackathon",
+    year: "2025",
+    kind: "award",
   },
   {
     title: "Neo4j Certified Professional",
@@ -422,11 +440,25 @@ export const achievements: readonly Achievement[] = [
     link: "https://graphacademy.neo4j.com/c/e6140917-3cff-415a-a1b9-7de97e0c3735/",
   },
   {
+    title: "Containers, Kubernetes and OpenShift",
+    detail: "Cognitive Class (IBM) course, now in daily use deploying to OpenShift test clusters at IBM",
+    year: "2026",
+    kind: "cert",
+    link: "https://courses.cognitiveclass.ai/certificates/d97799324f4945379d889e75ac52acf8",
+  },
+  {
     title: "Amazon certificates ×3",
     detail: "Programming with Java · Data Structures & Algorithms · Application Development",
     year: "2024–25",
     kind: "cert",
     link: "https://www.linkedin.com/in/jakub-kierznowski/details/certifications/",
+  },
+  {
+    title: "Unity Junior Programmer",
+    detail: "Unity Learn certification path",
+    year: "2021",
+    kind: "cert",
+    link: "https://learn.unity.com/u/5e2039f0edbc2a00d6d818e0",
   },
   {
     title: "VOLT 2025 — Coordinator",
@@ -439,13 +471,6 @@ export const achievements: readonly Achievement[] = [
     detail: "Campus developer-community program",
     year: "2024–25",
     kind: "leadership",
-  },
-  {
-    title: "Unity Junior Programmer",
-    detail: "Unity Learn certification path",
-    year: "2021",
-    kind: "cert",
-    link: "https://learn.unity.com/u/5e2039f0edbc2a00d6d818e0",
   },
 ] as const;
 

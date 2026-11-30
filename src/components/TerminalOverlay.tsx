@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { currentAge, profile, projects, skillGroups } from "../data/content";
+import { CERTIFICATION_COUNT, currentAge, profile, projects, skillGroups } from "../data/content";
 
 const CV_URL = `${import.meta.env.BASE_URL}${profile.cvFile}`;
 
@@ -91,8 +91,8 @@ function runCommand(raw: string, actions: Actions): Line[] | "CLEAR" | "EXIT" {
         { text: "os:       student/intern hybrid (Night City build)", kind: "output" },
         { text: "host:     AGH Kraków · IBM Software Lab", kind: "output" },
         { text: "kernel:   java-spring with python modules", kind: "output" },
-        { text: `uptime:   ${age} years — 3rd year of CS & Intelligent Systems`, kind: "output" },
-        { text: "packages: 25 certifications", kind: "output" },
+        { text: `uptime:   ${age} years — final year of CS & Intelligent Systems`, kind: "output" },
+        { text: `packages: ${CERTIFICATION_COUNT} certifications`, kind: "output" },
         { text: "gpu:      caffeine-accelerated", kind: "output" },
         { text: `ram:      ${age - 2}/${age} (2 reserved for hackathons)`, kind: "output" },
       ];

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { achievements, education, profile } from "../data/content";
+import { achievements, CERTIFICATION_COUNT, education, profile } from "../data/content";
 import { fadeUp, viewportOnce } from "../lib/motion";
 import Section from "./ui/Section";
 
@@ -60,7 +60,7 @@ export default function Achievements() {
         className="mt-6 text-sm text-white/40"
       >
         <span className="text-cyber-cyan">$</span> ls --all certifications{"  "}
-        <span className="text-white/30"># 25 total →</span>{" "}
+        <span className="text-white/30"># {CERTIFICATION_COUNT} total →</span>{" "}
         <a
           href={profile.links.linkedinCerts}
           target="_blank"
