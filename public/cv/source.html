@@ -142,8 +142,8 @@ h2{
 /* Keep the expanded IBM entry clear of the printed page edge in the rail layout. */
 html:not(.ats) .masthead{padding-bottom:3.5mm}
 html:not(.ats) .doc{padding-top:1mm}
-html:not(.ats) .row:not(:last-child){margin-bottom:2mm}
-html:not(.ats) .row .desc li:not(:last-child){margin-bottom:.5mm}
+html:not(.ats) .row:not(:last-child){margin-bottom:1.5mm}
+html:not(.ats) .row .desc li:not(:last-child){margin-bottom:.3mm}
 
 .split{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
 .split > * + *{border-left:.4mm solid var(--divider);padding-left:8mm}
@@ -299,9 +299,12 @@ html.ats p,html.ats li{orphans:2;widows:2}
       meets applied AI.</span>
     </p>
 
-    <p class="stackbar">Java 21 &middot; <span class="nw">Spring Boot</span> &middot; <span class="nw">Spring
-      Security</span> &middot; PostgreSQL &middot; Neo4j &middot; Python &middot; FastAPI &middot; Docker
-      &middot; <span class="nw">RabbitMQ and MQTT</span> &middot; Jenkins &middot; <span class="nw">GitHub
+    <!-- One line in both modes. ATS (Arial) has ~5% of the width to spare (11.2026):
+         one more short item at most, or it wraps and leaves a dangling separator. -->
+
+    <p class="stackbar">Java &middot; <span class="nw">Spring Boot</span> &middot; <span class="nw">Spring
+      Security</span> &middot; PostgreSQL &middot; Neo4j &middot; Python &middot; Docker &middot; OpenShift
+      &middot; RabbitMQ &middot; Jenkins &middot; <span class="nw">GitHub
       Actions</span></p>
   </header>
 
@@ -320,10 +323,12 @@ html.ats p,html.ats li{orphans:2;widows:2}
             graph-derived and enriched metadata.</li>
             <li>Implemented production Neo4j label migrations in transactional batches and added
             full-text indexes for Lucene-based search.</li>
+            <li>Deploy to OpenShift test clusters, update environment variables and debug failures
+            from the logs.</li>
             <li>Write unit and API tests with JUnit, Mockito and pytest in Jenkins CI/CD;
             PRs must meet a 90% SonarQube coverage gate.</li>
             <li>Reduced pytest BVT suite runtime from <span class="nw">20 minutes to 4</span>
-            through asynchronous execution, parametrised cases and session-scoped fixtures.</li>
+            through asynchronous execution, parametrised cases and <span class="nw">session-scoped fixtures.</span></li>
           </ul>
         </div>
       </div>
@@ -402,7 +407,7 @@ html.ats p,html.ats li{orphans:2;widows:2}
         <p class="title">DrugPath, LLM agent over a biomedical knowledge graph</p>
         <div class="rail"><b><a href="https://github.com/qualv13/neo4j-agent">neo4j-agent</a></b>
           <span class="meta">Neo4j Aura Agent Hackathon 2026, top 6</span>
-          <span class="stack">Neo4j Aura, Cypher, Python, LLM agents</span></div>
+          <span class="stack">Neo4j Aura, Cypher, Python, <span class="nw">LLM agents</span></span></div>
         <div class="desc">
           <p>Walks the Hetionet graph (47k nodes, 293k relationships) from drug to gene, pathway and
           disease to explain how a drug works and where it could be repurposed. Four tools: three
@@ -440,13 +445,13 @@ html.ats p,html.ats li{orphans:2;widows:2}
       <div class="row">
         <p class="title">Multi-agent reinforcement learning for a local energy market</p>
         <div class="rail"><b>research project</b>
-          <span class="meta">AGH, paper in preparation</span>
+          <span class="meta">AGH, paper <span class="nw">in preparation</span></span>
           <span class="stack">Unity ML-Agents, C#, PyTorch, PPO, ONNX</span></div>
         <div class="desc">
           <p>32 households with solar panels and batteries trade energy with each other in a Unity
           simulation. Two-person project: I prepared the solar and consumption data (PVGIS, OPSD),
           built the environment and trained the agents with PPO, then compared them with DQN, A2C and
-          rule-based agents across several seeds.</p>
+          rule-based agents across <span class="nw">several seeds.</span></p>
         </div>
       </div>
 
@@ -491,7 +496,7 @@ html.ats p,html.ats li{orphans:2;widows:2}
           TensorFlow, scikit-learn, Ollama.</p>
         </div>
         <div>
-          <p><span class="tag">Working knowledge:</span> Docker and Compose, Linux and Bash scripting,
+          <p><span class="tag">Working knowledge:</span> Docker and Compose, OpenShift, Linux and Bash scripting,
           CI/CD (Jenkins, GitHub Actions), RabbitMQ, MQTT, Protocol Buffers, SQLAlchemy, SQLite, Testcontainers,
           OAuth 2.0, AWS S3.</p>
           <p><span class="tag">Also used:</span> Vue, React, TypeScript, Tailwind CSS, C# (Unity), C++,
@@ -512,7 +517,7 @@ html.ats p,html.ats li{orphans:2;widows:2}
           and <a href="https://graphacademy.neo4j.com/c/e6140917-3cff-415a-a1b9-7de97e0c3735/">Building Agents in Neo4j Aura</a>, both 2026.</p>
           <p><span class="tag">Amazon Junior Software Developer</span>
           (<a href="https://www.coursera.org/account/accomplishments/specialization/2WMO8NM17ZSA">Coursera specialisation</a>):
-          Data Structures and Algorithms, Programming with Java, Application Development.</p>
+          Data Structures and Algorithms, Programming with Java, <span class="nw">Application Development.</span></p>
         </div>
         <div>
           <h2>Interests</h2>
@@ -529,7 +534,7 @@ html.ats p,html.ats li{orphans:2;widows:2}
 
       <div class="row">
         <p class="title">Computer Science and Intelligent Systems, BEng</p>
-        <div class="rail"><b>AGH University of Krakow</b>Kraków<br>Oct 2023 &ndash; Jan 2027</div>
+        <div class="rail"><b>AGH University <span class="nw">of Krakow</span></b>Kraków<br>Oct 2023 &ndash; Jan 2027</div>
         <div class="desc">
           <p>GPA 4.74/5.00. Year Representative since the 1st semester.</p>
         </div>
