@@ -147,7 +147,7 @@ export const experience: readonly ExperienceEntry[] = [
       "Write unit and API tests with JUnit, Mockito and pytest in Jenkins CI/CD; PRs must meet a 90% SonarQube coverage gate.",
       "Reduced pytest BVT suite runtime from 20 minutes to 4 through asynchronous execution, parametrised cases and session-scoped fixtures.",
     ],
-    tags: ["Java", "Spring", "Neo4j", "Cypher", "Python", "pytest", "JUnit", "Mockito", "Jenkins", "SonarQube", "OpenShift"],
+    tags: ["Java", "Spring", "Neo4j", "Cypher", "Python", "pytest", "JUnit", "Mockito", "Jenkins", "SonarQube", "OpenShift", "Kubernetes"],
   },
   {
     company: "WRSS WEAIiIB · AGH Faculty Students Council",
@@ -345,8 +345,8 @@ export const skillGroups: readonly SkillGroup[] = [
     dir: "~/skills/devops-and-cloud",
     skills: [
       { name: "Docker", core: true },
-      { name: "CI/CD (Jenkins)" },
-      { name: "OpenShift" },
+      { name: "CI/CD (Jenkins)", core: true },
+      { name: "Kubernetes (OpenShift)", core: true },
       { name: "Git / GitHub", core: true },
       { name: "Linux / Bash" },
       { name: "AWS (S3)" },
