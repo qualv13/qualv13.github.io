@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7e929b96-5cd4-4bdc-b501-a6b8e035dd89
-  modified: 2026-08-18T13:30:24.726Z
+  modified: 2026-12-04T13:24:00.384Z
 ---
 
 Jakub was not failing on competence, he was failing on packaging: his Canva CV
@@ -245,3 +245,68 @@ postings clearly reach a human, 2 likely, 5 borderline on real gaps (GCP/Azure/
 Kubernetes, 9-12 months required). The rewrite had dropped the literal words
 "CI/CD", "Agile", "unit tests", "Bash scripting"; they are back. `.nw` spans keep
 stack-bar items and "20 minutes to 4." from orphaning in Arial.
+
+CV decisions of 25.09.2026 (pushed as `5deb9db`): the student roles stay in
+EXPERIENCE (the owner declined a LEADERSHIP AND ACTIVITIES split), and the CV
+carries no availability line; hours per week go in application forms.
+
+**IBM and Hardware Hub wording, 25.09.2026** (owner's clarification, published in
+`434cfa9`). Claim limits that still hold:
+- The 90% SonarQube coverage gate is the repository's rule for PRs, not a personal
+  coverage figure. Its scope (line, branch, new code) was never given: do not invent it.
+- Transactional batching describes the production Neo4j label migration only. Do not
+  imply the full-text indexes were built in the same transactions, nor zero downtime,
+  atomicity of the whole migration, rollback, graph size or a measured search speedup.
+- Hardware Hub: natural-language inventory queries (faulty devices included),
+  compatibility paths, a non-LLM fallback, 72 tests and a fixed comparison query set.
+  No accuracy or latency figure is claimed.
+
+**OpenShift added 30.11.2026 (owner's words: deploys to OpenShift test clusters,
+updates environment variables, debugs from logs).** New IBM bullet 3 and
+"OpenShift" in Working knowledge; not in the stack bar (it would wrap the styled
+bar to a second line). Styled page 1 hit 293.5mm, so `html:not(.ats)` row gap
+went 2 -> 1.5mm and li gap .5 -> .3mm. Measured: ATS **286.6 / 268.5mm**, styled
+**289.3 / 274.4mm**, 1144 words in mupdf/pypdf/poppler, Arial only in ATS. Public
+PDF replaced with the new ATS export. Reusable export + check scripts were in the
+session scratchpad (Chrome headless + fitz/pypdf/pdftotext), not in the repo.
+
+**Wrap pass the same day (owner: "pod summary zawija").** The ATS stack bar wrapped
+"GitHub Actions" onto its own line with a dangling "·"; it had been like that since
+09.2026. Now one line in both modes: "Java 21" -> "Java" in the bar (Core keeps
+Java 21) and "RabbitMQ and MQTT" -> "RabbitMQ/MQTT". **ATS slack is only ~1.4% of the
+width: anything added to the bar wraps again.** One-word runts fixed with `.nw`:
+"session-scoped fixtures.", "Application Development.", "LLM agents" (rail),
+"in preparation", "several seeds.", "of Krakow". Check line breaks in the DOM
+(Range rects per word at a >800px viewport, screen layout = print layout), not
+from PDF blocks: fitz block grouping missed the "fixtures." runt. Final: ATS
+**282.7 / 268.5mm**, styled **289.3 / 274.4mm**, 1141 words in all three parsers.
+The styled PDF has never yielded "AGH University of Krakow" contiguously in
+poppler (rail interleaves with the title); the ATS file does.
+Stack bar revised again (owner's call, 30.11.2026): **FastAPI out, OpenShift in** (after
+Docker), and RabbitMQ/MQTT -> RabbitMQ so it fits; FastAPI stays in Core and three
+projects, MQTT in Working knowledge and the IoT row. ATS slack now ~5% (34px of 665).
+**Published 30.11.2026** as `ece1966` (owner approved), Pages run 46509596307 green.
+Live PDF byte-identical to the repo (SHA256 `b1c0e034e356e6a2...`), served to the
+/cv/index.html viewer too. GitHub Pages sends `max-age=600`, so a fresh change can
+take up to 10 min to reach someone who opened the CV recently.
+
+**Kubernetes added 03.12.2026** (owner: knows it through OpenShift at work). Working
+knowledge now opens with `<span class="nw">Kubernetes (OpenShift),</span>`: placed first
+because after "Docker and Compose" it pushed the styled right column to a 5th line
+ending in "AWS S3."; the `.nw` keeps "Kubernetes / (OpenShift)" from splitting. Not in
+the IBM bullet (styled page 1 would hit the printer edge again) nor the stack bar (no
+room). Measured: ATS 282.7 / 268.5mm, styled 289.3 / 274.4mm, 1142 words.
+Same day, owner's call: **Kubernetes (OpenShift) and CI/CD (Jenkins, GitHub Actions) moved
+into Core** ("I use them often"); Working knowledge now starts with Docker and Compose.
+Site marks both `core: true`. `.nw` on "REST APIs," and "data structures and algorithms."
+keep the styled Core column free of runts. ATS page 2 now ends at 272.5mm. Docker is
+`core` on the site but Working knowledge on the CV -- not resolved, owner not asked yet.
+Then (owner: "Tak, przenieś") **Docker and Compose moved to Core** too, resolving the
+site/CV mismatch. AWS S3 moved from Working knowledge to Also used (one project, and it
+was the 2-word tail that wrapped Working knowledge in ATS). `.nw` on "Docker and
+Compose," and "OOP and design patterns,". ATS back to 282.7 / 268.5mm, styled 289.3 /
+271.8mm. In the styled render poppler never finds a skills phrase that wraps: the two
+skill columns interleave line by line. Check skills phrases in ATS, not styled.
+**Published 03.12.2026** as `c1f10e9` (owner approved), Pages run 47190884631 green; live
+PDF byte-identical to the repo (SHA256 `989f6e12e86c280d...`), live HTML and site bundle
+carry "Kubernetes (OpenShift)" as core.
